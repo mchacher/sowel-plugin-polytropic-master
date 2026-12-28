@@ -102,6 +102,28 @@ describe("PolytropicEngine", () => {
     void registered;
   });
 
+  it("declares the shared categories, and keeps its keys (sowel spec 271)", () => {
+    const eng = new PolytropicEngine({
+      integrationId: "polytropic_master",
+      deviceManager: dm,
+      logger: makeLogger(),
+      modbus: { host: "127.0.0.1", port: 4196, slaveId: 17 },
+      pollIntervalSec: 60,
+    });
+    (eng as unknown as { registerDevice(): void }).registerDevice();
+    expect(registered).toMatchObject([
+      {
+        data: [
+          { key: "water_temperature", category: "temperature_water" },
+          { key: "outdoor_temperature", category: "temperature_outdoor" },
+          { key: "mode", category: "operation_mode" },
+          { key: "setpoint", category: "setpoint" },
+        ],
+        orders: [{ key: "setpoint", category: "set_setpoint" }],
+      },
+    ]);
+  });
+
   it("flips device offline after 3 consecutive poll failures", async () => {
     const eng = new PolytropicEngine({
       integrationId: "polytropic_master",
