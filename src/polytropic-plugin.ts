@@ -141,21 +141,21 @@ export class PolytropicEngine {
       manufacturer: "Polytropic",
       model: "Master Inverter",
       data: [
-        { key: "water_temperature", type: "number", category: "pool_water_temperature", unit: "°C" },
+        { key: "water_temperature", type: "number", category: "temperature_water", unit: "°C" },
         { key: "outdoor_temperature", type: "number", category: "temperature_outdoor", unit: "°C" },
         {
           key: "mode",
           type: "enum",
-          category: "appliance_state",
+          category: "operation_mode",
           enumValues: ["OFF", "SMART", "BOOST", "ECO"],
         },
-        { key: "setpoint", type: "number", category: "pool_temperature_setpoint", unit: "°C" },
+        { key: "setpoint", type: "number", category: "setpoint", unit: "°C" },
       ],
       orders: [
         {
           key: "setpoint",
           type: "number",
-          category: "set_pool_temperature_setpoint",
+          category: "set_setpoint",
           min: 10,
           max: 30,
           unit: "°C",

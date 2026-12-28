@@ -7,7 +7,7 @@
   "icon": "Waves",
   "repo": "mchacher/sowel-plugin-polytropic-master",
   "author": "mchacher",
-  "sowelVersion": ">=1.4.0",
+  "sowelVersion": ">=1.110.0",
   "settings": [
     {
       "key": "host",
